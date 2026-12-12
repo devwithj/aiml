@@ -1,0 +1,82 @@
+[
+  {
+    "epoch": 1,
+    "stage": "frozen_backbone",
+    "train_loss": 0.561323,
+    "train_acc": 0.704286,
+    "val_loss": 0.428031,
+    "val_acc": 0.856667,
+    "learning_rate": 0.001,
+    "epoch_time_sec": 144.64
+  },
+  {
+    "epoch": 2,
+    "stage": "frozen_backbone",
+    "train_loss": 0.437953,
+    "train_acc": 0.807857,
+    "val_loss": 0.598177,
+    "val_acc": 0.603333,
+    "learning_rate": 0.001,
+    "epoch_time_sec": 88.14
+  },
+  {
+    "epoch": 3,
+    "stage": "unfreeze_layer4",
+    "train_loss": 0.128368,
+    "train_acc": 0.948571,
+    "val_loss": 0.103013,
+    "val_acc": 0.95,
+    "learning_rate": 0.0001,
+    "epoch_time_sec": 132.23
+  },
+  {
+    "epoch": 4,
+    "stage": "unfreeze_layer4",
+    "train_loss": 0.03592,
+    "train_acc": 0.987143,
+    "val_loss": 0.067544,
+    "val_acc": 0.976667,
+    "learning_rate": 0.0001,
+    "epoch_time_sec": 108.54
+  },
+  {
+    "epoch": 5,
+    "stage": "unfreeze_layer4",
+    "train_loss": 0.018906,
+    "train_acc": 0.995714,
+    "val_loss": 0.040546,
+    "val_acc": 0.986667,
+    "learning_rate": 0.0001,
+    "epoch_time_sec": 210.89
+  },
+  {
+    "epoch": 6,
+    "stage": "unfreeze_layer4",
+    "train_loss": 0.011188,
+    "train_acc": 0.997143,
+    "val_loss": 0.040379,
+    "val_acc": 0.983333,
+    "learning_rate": 0.0001,
+    "epoch_time_sec": 191.42
+  },
+  {
+    "epoch": 7,
+    "stage": "unfreeze_layer4",
+    "train_loss": 0.006597,
+    "train_acc": 0.998571,
+    "val_loss": 0.043838,
+    "val_acc": 0.98,
+    "learning_rate": 0.0001,
+    "epoch_time_sec": 136.84
+  },
+  {
+    "epoch": 8,
+    "stage": "unfreeze_layer4",
+    "train_loss": 0.024804,
+    "train_acc": 0.989286,
+    "val_loss": 0.031205,
+    "val_acc": 0.983333,
+    "learning_rate": 0.0001,
+    "epoch_time_sec": 113.31
+  }
+]

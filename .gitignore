@@ -23,6 +23,10 @@ dataset/**/*.m4a
 dataset/raw/
 dataset/ASVspoof2019*/
 dataset/LA/
+data/**/*.wav
+data/raw/
+data/processed/*.csv
+dataset/metadata.csv
 *.zip
 *.tar
 *.tar.gz
@@ -34,11 +38,8 @@ models/*.pt
 models/*.pth
 models/*.ckpt
 
-# Generated evaluation results and plots
-results/*.png
-results/*.jpg
-results/*.csv
-results/*.json
+# Generated per-sample predictions (keep summary metrics & plots for documentation)
+results/test_predictions.csv
 
 # Streamlit / Jupyter / IDE
 .streamlit/secrets.toml

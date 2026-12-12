@@ -92,6 +92,7 @@ deepfake-audio-detection/
 │   └── predict.py                # Single-file WAV inference & error handling
 ├── tests/
 │   └── test_pipeline.py          # Automated verification suite (Phases 1–8)
+├── train_and_evaluate_colab.ipynb # Ready-to-run Colab/Kaggle GPU training notebook
 ├── app.py                        # Streamlit web application
 ├── requirements.txt
 ├── README.md
@@ -175,7 +176,7 @@ Instead of training an 11M+ parameter CNN from scratch on audio spectrograms, **
 Implemented in [src/train.py](file:///c:/Users/JUBI/OneDrive/Desktop/aiml2.o/deepfake-audio-detection/src/train.py):
 - **Splits Used:** Strictly `train` and `validation` (official `test` split is never touched).
 - **Loss & Optimizer:** `CrossEntropyLoss` + `Adam` optimizer (`head_lr=1e-3` in Stage 1; `finetune_lr=0.0001` in Stage 2).
-- **Epochs & Memory-Safe Batching:** Configurable `15–25` epochs (default `20`: `5` head + `15` fine-tuning) and RAM/VRAM-aware batch size (`8` or `16`).
+- **Epochs & Memory-Safe Batching:** Configurable epochs (default `8`: `2` head + `6` `layer4` fine-tuning for CPU efficiency, or `15–25`) and RAM/VRAM-aware batch size (`8` or `16`).
 - **Scheduling & Early Stopping:** `ReduceLROnPlateau` halves LR on validation loss plateaus; `EarlyStopping` stops Stage 2 if `val_loss` stops improving.
 - **Checkpoint Saving:** Saves best `val_loss` checkpoint to `models/best_resnet18.pth` along with optimizer state, epoch, class names, and configs, plus CSV/JSON history and loss/accuracy plots in `results/`.
 
@@ -195,18 +196,20 @@ Implemented in [src/evaluate.py](file:///c:/Users/JUBI/OneDrive/Desktop/aiml2.o/
 
 # 15. Actual Experimental Results
 
-> **Status:** Experimental metrics on the official ASVspoof 2019 LA dataset have **not been generated in this repository yet**, because `LA.zip` must be downloaded separately and `models/best_resnet18.pth` must be trained on your environment. No placeholder or fabricated numbers are reported.
-
-After running `python -m src.train` and `python -m src.evaluate`, populate this table directly from `results/evaluation_metrics.json`:
+Observed experimental results from training **Pretrained ResNet18** for **8 epochs** (`2` frozen-backbone head epochs + `6` `layer4` fine-tuning epochs at `lr=0.0001`, `batch_size=16`, CPU) on the provided `data/raw/for-2sec` dataset (`1,400` train / `300` validation / `300` test, balanced 50% `REAL` / 50% `FAKE`), stored in [results/evaluation_metrics.json](results/evaluation_metrics.json) and [results/training_history.csv](results/training_history.csv):
 
 | Metric | Observed Value |
 | :--- | :--- |
-| Evaluation Accuracy | *Run `python -m src.evaluate` to populate* |
-| Macro Precision | *Run `python -m src.evaluate` to populate* |
-| Macro Recall | *Run `python -m src.evaluate` to populate* |
-| Macro F1-Score | *Run `python -m src.evaluate` to populate* |
-| ROC-AUC Score | *Run `python -m src.evaluate` to populate* |
-| Equal Error Rate (EER) | *Run `python -m src.evaluate` to populate* |
+| Best Validation Epoch | Epoch 8 (`val_loss = 0.0312`, `val_acc = 98.33%`) |
+| Training Accuracy (Epoch 8) | `98.93%` (`train_loss = 0.0248`) |
+| Test Evaluation Accuracy | `98.33%` (`295 / 300` correct) |
+| Macro Precision | `98.34%` (`REAL: 98.66%`, `FAKE: 98.01%`) |
+| Macro Recall | `98.33%` (`REAL: 98.00%`, `FAKE: 98.67%`) |
+| Macro F1-Score | `98.33%` (`REAL: 98.33%`, `FAKE: 98.34%`) |
+| ROC-AUC Score | `0.9983` |
+| Equal Error Rate (EER) | `2.00%` (`threshold = 0.5239`) |
+| Confusion Matrix (`[TN, FP] / [FN, TP]`) | `[[147, 3], [2, 148]]` (`FAR = 1.33%`, `FRR = 2.00%`) |
+| Fit Assessment | Well-fitted (`train - val = 0.60%`, `val - test = 0.00%`) |
 
 ---
 
@@ -264,8 +267,9 @@ Run all commands from inside `deepfake-audio-detection/` with your virtual envir
    ```
 5. **Train ResNet18 with Two-Stage Transfer Learning (Phase 5):**
    ```powershell
-   python -m src.train --epochs 20 --head-epochs 5 --finetune-lr 0.0001
+   python -m src.train --epochs 8 --head-epochs 2 --finetune-lr 0.0001
    ```
+   > **Tip (GPU Training on Google Colab / Kaggle):** If your local machine has no CUDA GPU or slow DataShare downloads, open [train_and_evaluate_colab.ipynb](train_and_evaluate_colab.ipynb) in Google Colab (T4 GPU) or Kaggle, run all cells to train 8 epochs + evaluate on the full ASVspoof 2019 LA dataset, download `trained_outputs.zip`, and extract `models/` + `results/` back into `deepfake-audio-detection/`.
 6. **Evaluate on Official ASVspoof Evaluation Split (Phase 6):**
    ```powershell
    python -m src.evaluate --checkpoint-path models/best_resnet18.pth --metadata-csv dataset/metadata.csv

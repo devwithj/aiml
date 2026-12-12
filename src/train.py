@@ -61,8 +61,8 @@ class TrainingConfig:
     checkpoint_path: Path = Path("models/best_resnet18.pth")
     results_dir: Path = Path("results")
 
-    total_epochs: int = 20
-    head_epochs: int = 5
+    total_epochs: int = 8
+    head_epochs: int = 2
     batch_size: Optional[int] = None  # Auto-selects 8 or 16 based on available RAM/GPU
     num_workers: int = 0
 
@@ -82,10 +82,9 @@ class TrainingConfig:
     allow_short_epochs: bool = False
 
     def validate(self) -> None:
-        if not self.allow_short_epochs and not (15 <= self.total_epochs <= 25):
+        if not self.allow_short_epochs and self.total_epochs < 2:
             raise ValueError(
-                f"total_epochs should be configured between 15 and 25; got {self.total_epochs}. "
-                "(Pass allow_short_epochs=True only for automated smoke tests.)"
+                f"total_epochs must be at least 2 (got {self.total_epochs})."
             )
         if not (1 <= self.head_epochs < self.total_epochs):
             raise ValueError(
@@ -601,8 +600,8 @@ def parse_args() -> TrainingConfig:
     parser.add_argument("--metadata-csv", type=Path, default=Path("dataset/metadata.csv"))
     parser.add_argument("--checkpoint-path", type=Path, default=Path("models/best_resnet18.pth"))
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
-    parser.add_argument("--epochs", type=int, default=20, help="Total epochs (15-25).")
-    parser.add_argument("--head-epochs", type=int, default=5, help="Initial frozen-backbone epochs.")
+    parser.add_argument("--epochs", type=int, default=8, help="Total training epochs (e.g., 7-8 for CPU, or 15-25).")
+    parser.add_argument("--head-epochs", type=int, default=2, help="Initial frozen-backbone epochs.")
     parser.add_argument("--batch-size", type=int, default=None, choices=[8, 16], help="Batch size (8 or 16).")
     parser.add_argument("--head-lr", type=float, default=1e-3, help="Stage 1 head learning rate.")
     parser.add_argument("--finetune-lr", type=float, default=1e-4, help="Stage 2 layer4 fine-tuning LR.")
