@@ -1,0 +1,51 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Dataset audio files & raw ASVspoof archives (keep large media outside GitHub)
+dataset/**/*.wav
+dataset/**/*.mp3
+dataset/**/*.flac
+dataset/**/*.ogg
+dataset/**/*.m4a
+dataset/raw/
+dataset/ASVspoof2019*/
+dataset/LA/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.flac
+
+# Saved model weights and checkpoints
+models/*.pt
+models/*.pth
+models/*.ckpt
+
+# Generated evaluation results and plots
+results/*.png
+results/*.jpg
+results/*.csv
+results/*.json
+
+# Streamlit / Jupyter / IDE
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
